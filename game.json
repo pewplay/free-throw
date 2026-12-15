@@ -1,17 +1,17 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Free Throw",
-  "description": "Shoot hoops against the clock: drag back, release and sink as many baskets as you can in 60 seconds. Free basketball game in your browser.",
-  "about": "Free Throw is a fast basketball shooting challenge set in an indoor arena. You have sixty seconds to score as many baskets as possible. Every new ball appears at a different spot on the court, so each shot needs a slightly different arc.\n\nDrag back from anywhere on the screen and a dotted line shows the path of your shot; release to throw. The ball bounces realistically off the rim and the backboard, so near misses can still roll in. A clean swish that touches nothing but net is worth an extra point, shots from behind the three-point line are worth three, and every three baskets in a row add a streak bonus.\n\nYour best score is saved, so you can keep coming back to beat it.",
-  "howToPlay": "Press anywhere, drag back and release to shoot: the direction and length of the drag set the angle and the power, as shown by the dotted line. Normal baskets are worth 2 points, three-pointers 3, a swish adds 1 and streaks add more. Score as much as you can before the 60 seconds run out.",
+  "description": "Shoot hoops in your browser: duel a friend or the computer from the same spots, trade shots in H-O-R-S-E, or sink as many as you can in 60 seconds.",
+  "about": "Free Throw is a fast basketball shooting game set in an indoor arena. Drag back from anywhere on the screen and a dotted line shows the arc of your shot; release to throw. The ball bounces realistically off the rim and the backboard, so near misses can still roll in. A clean swish that touches nothing but net is worth an extra point, and shots from behind the three-point line are worth three.\n\nFor two players there is a turn-based duel from the same spots: in a Shootout you each take ten shots and the higher score wins, with sudden death on a tie; in H-O-R-S-E you must match every basket the setter makes or take a letter, and the first to spell H-O-R-S-E loses. Play against the computer at three levels, against a friend on the same device, or online with a code.\n\nThe original 60-second challenge is still there too: score as many baskets as you can before the clock runs out, with streak bonuses for baskets in a row. Your best score is saved, so you can keep coming back to beat it.",
+  "howToPlay": "Press anywhere, drag back and release to shoot: the direction and length of the drag set the angle and the power, as shown by the dotted line. Normal baskets are worth 2 points, three-pointers 3, and a swish adds 1. In a Shootout both players shoot from the same ten spots in turn; in H-O-R-S-E, match the setter's basket or take a letter. In 60 Seconds, score as much as you can before time runs out, with extra points for streaks.",
   "controls": [
     {
       "input": "Drag and release",
       "action": "Aim and shoot"
     },
     {
-      "input": "Space",
-      "action": "Quick shot with the keyboard"
+      "input": "Arrow keys + Space",
+      "action": "Adjust the arc and shoot"
     },
     {
       "input": "Esc / P",
@@ -21,8 +21,8 @@
   "tips": [
     "A high arc is more forgiving than a flat shot.",
     "Aim for the back half of the rim; the backboard can help short shots go in.",
-    "Do not rush: a made basket is worth more than two quick misses.",
-    "Keep your streak alive for bonus points on every basket."
+    "In H-O-R-S-E, set shots from behind the line: they are harder to match.",
+    "Do not rush: a made basket is worth more than two quick misses."
   ],
   "faq": [
     {
@@ -30,12 +30,16 @@
       "answer": "Yes. Free Throw is free and runs in your browser, with no download or sign-up."
     },
     {
-      "question": "Can I play Free Throw on a phone or tablet?",
-      "answer": "Yes. Drag back with your finger and release to shoot. It works in portrait and landscape; landscape shows more of the court."
+      "question": "Can I play Free Throw with a friend?",
+      "answer": "Yes. Duel on the same device taking turns, or play online with a code or a quick match. Both players shoot from the same spots."
     },
     {
       "question": "How are points scored?",
-      "answer": "2 points for a basket, 3 from behind the three-point line, +1 for a swish that does not touch the rim or backboard, and a growing bonus for baskets in a row."
+      "answer": "2 points for a basket, 3 from behind the three-point line, and +1 for a swish that does not touch the rim or backboard. In 60 Seconds, baskets in a row add a growing streak bonus."
+    },
+    {
+      "question": "Can I play Free Throw on a phone or tablet?",
+      "answer": "Yes. Drag back with your finger and release to shoot. It works in portrait and landscape; landscape shows more of the court."
     }
   ],
   "category": "Sports",
@@ -44,10 +48,11 @@
     "hoops",
     "shooting",
     "sports",
-    "arcade"
+    "arcade",
+    "multiplayer"
   ],
   "author": "PewPlay",
-  "playMode": "SinglePlayer",
+  "playMode": "Both",
   "orientation": "any",
   "cover": "cover.png",
   "screenshots": [
