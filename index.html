@@ -1,34 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1430">
   <title>Free Throw</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <style>:root { --bg: #1a1430; --accent: #ff8a3d; }</style>
 </head>
 <body>
-  <main id="game-container">
-    <canvas id="game" aria-label="Free Throw game area"></canvas>
+  <!-- Original PewPlay free-throw mark: a ball dropping through the
+       hoop under the arena lights. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-hoop" viewBox="0 0 100 100">
+        <rect width="100" height="100" rx="20" fill="#241b4a"/>
+        <rect x="70" y="14" width="7" height="42" rx="2" fill="#e8f0ff"/>
+        <rect x="68" y="30" width="4" height="16" fill="#ff8a3d"/>
+        <path d="M38 44h32" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M40 46l5 16M48 46l2 16M56 46l-1 16M64 46l-4 16M43 55h22M46 62h16" stroke="#ffffff" stroke-width="2" fill="none" opacity=".9"/>
+        <circle cx="54" cy="34" r="13" fill="#f2762e"/>
+        <path d="M41 34h26M54 21v26M45 24a16 16 0 0 0 0 20M63 24a16 16 0 0 1 0 20" stroke="#4a2410" stroke-width="2" fill="none"/>
+        <path d="M14 78q16-26 30-38" stroke="#ffd23f" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/>
+      </symbol>
+      <symbol id="court-art" viewBox="0 0 160 90">
+        <rect width="160" height="90" fill="#2a2150"/>
+        <rect y="66" width="160" height="24" fill="#b97a3e"/>
+        <path d="M0 66h160" stroke="#ffffff" stroke-width="2" opacity=".6"/>
+        <path d="M52 90l10-24" stroke="#ffffff" stroke-width="2" opacity=".7"/>
+        <rect x="126" y="10" width="6" height="38" rx="2" fill="#e8f0ff"/>
+        <rect x="124" y="24" width="3.5" height="14" fill="#ff8a3d"/>
+        <path d="M98 38h28" stroke="#ff5a1f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M100 40l4 13M107 40l1.5 13M114 40l-1 13M121 40l-3.5 13M102 47h18M104 53h14" stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".9"/>
+        <circle cx="112" cy="29" r="10" fill="#f2762e"/>
+        <path d="M102 29h20M112 19v20M105 21a13 13 0 0 0 0 16M119 21a13 13 0 0 1 0 16" stroke="#4a2410" stroke-width="1.6" fill="none"/>
+        <path d="M26 62q34-34 72-36" stroke="#ffd23f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="1 6"/>
+        <circle cx="26" cy="62" r="7" fill="#f2762e"/>
+        <path d="M19 62h14M26 55v14" stroke="#4a2410" stroke-width="1.4"/>
+      </symbol>
+    </defs>
+  </svg>
 
-    <div class="topbar">
-      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
-      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+  <main id="app">
+    <canvas id="game" role="img" aria-label="Basketball court under arena lights. Drag back from anywhere and release to shoot; a dotted line previews the arc. In a duel both players shoot from the same spots in turn."></canvas>
+    <p id="sr-status" class="sr-only" aria-live="polite"></p>
+
+    <div id="corner" class="hidden">
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
 
-    <!-- Menu / pausa / fine partita -->
-    <div id="overlay" class="overlay">
-      <div class="overlay-content">
-        <h1 id="overlay-title"></h1>
-        <p id="overlay-text"></p>
-        <div id="overlay-choices"></div>
-        <div id="overlay-buttons"></div>
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-hoop"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Free Throw</h1>
+            <p class="pp-start-lead">Drag back, release, swish. Duel from the same spots, trade shots in H-O-R-S-E, or beat the clock for 60 seconds.</p>
+          </div>
+        </header>
+        <div class="format-row">
+          <span class="format-label" id="format-label">Duel format</span>
+          <div class="pp-seg" role="group" aria-labelledby="format-label">
+            <button class="seg-btn fmt" type="button" data-format="0">Shootout · 10 shots</button>
+            <button class="seg-btn fmt" type="button" data-format="1">H-O-R-S-E</button>
+          </div>
+        </div>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><use href="#court-art"/><rect x="8" y="8" width="38" height="16" rx="8" fill="#161622"/><text x="27" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CPU</text></svg>
+            <h2 class="pp-mode-title">Duel vs Computer</h2>
+            <p class="pp-mode-text">Same spots, alternating shots. Three levels.</p>
+            <div class="pp-seg" role="group" aria-label="Computer level">
+              <button class="seg-btn lvl" type="button" data-level="0">Rookie</button>
+              <button class="seg-btn lvl" type="button" data-level="1">Pro</button>
+              <button class="seg-btn lvl" type="button" data-level="2">All-Star</button>
+            </div>
+            <button id="btn-cpu" class="pp-btn primary" type="button">Shoot</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><use href="#court-art"/><circle cx="24" cy="76" r="9" fill="#161622"/><text x="24" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">1</text><rect x="122" y="67" width="18" height="18" rx="5" fill="#161622"/><text x="131" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">2</text></svg>
+            <h2 class="pp-mode-title">Duel · 2 players</h2>
+            <p class="pp-mode-text">Alternate shots on one device, coral against teal.</p>
+            <button id="btn-duo" class="pp-btn primary" type="button">Shoot</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><use href="#court-art"/><path d="M58 16a30 30 0 0 1 44 0M66 23a18 18 0 0 1 28 0" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/></svg>
+            <h2 class="pp-mode-title">Duel · Online</h2>
+            <p class="pp-mode-text">Play a friend with a code, or a quick match. The host picks the format.</p>
+            <button id="btn-online" class="pp-btn primary" type="button">Play online</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><use href="#court-art"/><circle cx="136" cy="20" r="13" fill="#161622"/><path d="M136 12v8l6 4" stroke="#ffd23f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+            <h2 class="pp-mode-title">60 Seconds</h2>
+            <p class="pp-mode-text">The original: as many baskets as you can in a minute.</p>
+            <button id="btn-solo" class="pp-btn primary" type="button">Shoot</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-hoop"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Free Throw</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Main menu</button>
+        </div>
       </div>
     </div>
   </main>
 
-  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
-  <script src="kit.js"></script>
+  <script src="multiplayer/firebase-config.js"></script>
+  <script src="multiplayer/pewplay-mp.js"></script>
+  <script src="multiplayer/pewplay-lobby.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
