@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Free Throw",
-  "description": "Shoot hoops in your browser: duel a friend or the computer from the same spots, trade shots in H-O-R-S-E, or sink as many as you can in 60 seconds.",
-  "about": "Free Throw is a fast basketball shooting game set in an indoor arena. Drag back from anywhere on the screen and a dotted line shows the arc of your shot; release to throw. The ball bounces realistically off the rim and the backboard, so near misses can still roll in. A clean swish that touches nothing but net is worth an extra point, and shots from behind the three-point line are worth three.\n\nFor two players there is a turn-based duel from the same spots: in a Shootout you each take ten shots and the higher score wins, with sudden death on a tie; in H-O-R-S-E you must match every basket the setter makes or take a letter, and the first to spell H-O-R-S-E loses. Play against the computer at three levels, against a friend on the same device, or online with a code.\n\nThe original 60-second challenge is still there too: score as many baskets as you can before the clock runs out, with streak bonuses for baskets in a row. Your best score is saved, so you can keep coming back to beat it.",
-  "howToPlay": "Press anywhere, drag back and release to shoot: the direction and length of the drag set the angle and the power, as shown by the dotted line. Normal baskets are worth 2 points, three-pointers 3, and a swish adds 1. In a Shootout both players shoot from the same ten spots in turn; in H-O-R-S-E, match the setter's basket or take a letter. In 60 Seconds, score as much as you can before time runs out, with extra points for streaks.",
+  "description": "Shoot hoops in a warm school gym: drag back and release to duel a friend or the computer from the same spots, trade shots in H-O-R-S-E, or sink as many as you can in 60 seconds.",
+  "about": "Free Throw is a fast basketball shooting game set in a warm school gym, with bleachers, banners and a parquet court. Drag back from anywhere on the screen and a dotted line shows the arc of your shot; release to throw. The ball bounces realistically off the rim and the backboard, so near misses can still roll in. A clean swish that touches nothing but net is worth an extra point, and shots from behind the three-point line are worth three.\n\nFor two players there is a turn-based duel from the same spots: in a Shootout you each take ten shots and the higher score wins, with sudden death on a tie; in H-O-R-S-E you must match every basket the setter makes or take a letter, and the first to spell H-O-R-S-E loses. Play against the computer at three levels, against a friend on the same device, or online with a code.\n\nThe original 60-second challenge is still there too: score as many baskets as you can before the clock runs out, with streak bonuses for baskets in a row. Your best score is saved, so you can keep coming back to beat it.",
+  "howToPlay": "Press anywhere, drag back and release to shoot: the direction and length of the drag set the angle and the power, as shown by the dotted line. Normal baskets are worth 2 points, three-pointers 3, and a swish adds 1. In a Shootout both players shoot from the same ten spots in turn; in H-O-R-S-E, match the setter's basket or take a letter. In 60 Seconds, score as much as you can before time runs out, with extra points for streaks. The scoreboard at the top shows whose turn it is; the red button top-right toggles fullscreen.",
   "controls": [
     {
       "input": "Drag and release",
@@ -16,6 +16,10 @@
     {
       "input": "Esc / P",
       "action": "Pause"
+    },
+    {
+      "input": "Red button (top-right)",
+      "action": "Fullscreen on/off"
     }
   ],
   "tips": [
@@ -39,7 +43,7 @@
     },
     {
       "question": "Can I play Free Throw on a phone or tablet?",
-      "answer": "Yes. Drag back with your finger and release to shoot. It works in portrait and landscape; landscape shows more of the court."
+      "answer": "Yes. Drag back with your finger and release to shoot — no extra buttons in the way. It works in portrait and landscape; landscape shows more of the court, and the red button top-right is fullscreen."
     }
   ],
   "category": "Sports",
